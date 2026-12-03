@@ -11,5 +11,6 @@ while :; do
   edit "$f"
   [ -s "$f" ] || break
   terminal-browser action -- fill "$sel" "$(cat "$f")" &&
-  terminal-browser action -- press Enter && : > "$f"
+  terminal-browser action -- press Enter && : > "$f" ||
+  { echo "send failed (press Enter to retry in the editor)"; read _; }
 done
