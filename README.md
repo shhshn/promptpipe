@@ -9,6 +9,7 @@ Beautifully rendered AI chat in your terminal, typed from your own editor.
 - [terminal-browser](https://github.com/zenbu-labs/terminal-browser)
 - [tmux](https://github.com/tmux/tmux)
 - A terminal emulator with Kitty graphics support (e.g. [Ghostty](https://ghostty.org))
+- [jq](https://jqlang.org) (optional, for copying with `M-w`)
 
 ```sh
 brew install terminal-browser tmux
@@ -43,3 +44,21 @@ Set these environment variables in front of the command, e.g. `EDITOR=vim sh pro
 - `EDITOR`: your editor (default: Emacs if installed, else Vim), e.g. `EDITOR=vim`. It must stay open until you close the file.
 - `HEIGHT`: the editor pane's height (default: `20%`). Use a percentage like `30%`, or a number of lines like `8`.
 - `SELECTOR`: the page's chat input box (default: Claude and Aider). For other sites, find it with `terminal-browser action -- snapshot -i` (e.g. `textbox "Say something" [ref=e18]`), then `terminal-browser action -- get attr @e18 data-testid` (or `class`), and pass it in: `SELECTOR='textarea[data-testid="stChatInputTextArea"]'`.
+
+## Copying from the browser
+
+Select text in the browser, then right-click and choose Copy, or use the page's own copy buttons. For this to reach your clipboard, add to `~/.tmux.conf`:
+
+```tmux
+set -g set-clipboard on
+```
+
+Optional: copy the selection with `M-w`, like everywhere else in Emacs and tmux (needs jq; on Linux, replace `pbcopy` with `wl-copy` or `xclip -selection clipboard`):
+
+```tmux
+bind -n M-w if -F '#{@browser}' {
+  run-shell "TMUX_PANE=#{pane_id} PIXEL_SKIP_GRAPHICS_CHECK=1 terminal-browser action -- eval 'getSelection().toString()' | jq -j . | pbcopy"
+} {
+  send-keys M-w
+}
+```
