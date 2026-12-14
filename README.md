@@ -21,7 +21,7 @@ Blank browser in Ghostty + tmux? Add this to your shell config ([terminal-browse
 alias terminal-browser='PIXEL_SKIP_GRAPHICS_CHECK=1 terminal-browser'
 ```
 
-Works with any terminal editor and any agent web UI. Examples here use Emacs and Claude.
+Works with any terminal editor and any agent, via both browser and terminal. Examples here use Emacs and Claude Code on the web.
 
 ## Quick start
 
@@ -29,13 +29,17 @@ Inside tmux:
 
 ```sh
 git clone https://github.com/shhshn/promptpipe
-sh promptpipe/pipe.sh                          # Claude
-sh promptpipe/pipe.sh http://localhost:8501    # Aider (after: aider --gui) or any Streamlit chat app
+sh promptpipe/pipe.sh                          # Claude Code on the web
+sh promptpipe/pipe.sh claude                   # Claude Code CLI, or any terminal agent
+sh promptpipe/pipe.sh http://localhost:8501    # Aider in the browser (after: aider --gui) or any Streamlit chat app
+gent
 ```
 
 The agent opens on top and your editor below (`$EDITOR`, else Emacs or Vim).
 
 Write a prompt, then save and close the file to send it. Close an empty file to quit.
+
+Terminal agents start in the folder you run it from, e.g. `cd myproject && sh ~/promptpipe/pipe.sh claude`.
 
 ## Customization
 
