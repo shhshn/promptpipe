@@ -50,6 +50,13 @@ Set these environment variables in front of the command, e.g. `EDITOR=vim sh ~/p
 - `HEIGHT`: the editor pane's height (default: `20%`). Use a percentage like `30%`, or a number of lines like `8`.
 - `SELECTOR`: the page's chat input box (default: Claude and Aider). For other sites, find it with `terminal-browser action -- snapshot -i` (e.g. `textbox "Say something" [ref=e18]`), then `terminal-browser action -- get attr @e18 data-testid` (or `class`), and pass it in: `SELECTOR='textarea[data-testid="stChatInputTextArea"]'`.
 
+To stop the browser glowing on each send, turn off terminal-browser's agent indicators:
+
+```sh
+terminal-browser config set agent.glow off
+terminal-browser config set window.border off
+```
+
 ## Copying from the browser
 
 Select text in the browser, then right-click and choose Copy, or use the page's own copy buttons. With tmux, add this to `~/.tmux.conf` so it reaches your clipboard:
