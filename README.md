@@ -46,6 +46,7 @@ Terminal agents start in the folder you run it from, e.g. `cd myproject && sh ~/
 Set these environment variables in front of the command, e.g. `EDITOR=vim sh promptpipe/pipe.sh`, or export them in your shell config.
 
 - `EDITOR`: your editor (default: Emacs if installed, else Vim), e.g. `EDITOR=vim`. It must stay open until you close the file.
+- `URL`: the page opened when no argument is given (default: `https://claude.ai/new`), e.g. `URL=https://claude.ai/code`.
 - `HEIGHT`: the editor pane's height (default: `20%`). Use a percentage like `30%`, or a number of lines like `8`.
 - `SELECTOR`: the page's chat input box (default: Claude and Aider). For other sites, find it with `terminal-browser action -- snapshot -i` (e.g. `textbox "Say something" [ref=e18]`), then `terminal-browser action -- get attr @e18 data-testid` (or `class`), and pass it in: `SELECTOR='textarea[data-testid="stChatInputTextArea"]'`.
 

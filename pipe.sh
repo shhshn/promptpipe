@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 dir=$(cd "$(dirname "$0")" && pwd)
-target=${*:-https://claude.ai/new}
+target=${*:-${URL:-https://claude.ai/new}}
 case $target in
   *://*|localhost:*) browser=1 ;;
   *) browser= ;;
